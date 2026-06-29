@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Unitree Go2 Web Controller</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  Unitree Go2 Web Controller
+</header>
+
+<main class="main-view">
+
+  <img src="/video_feed" class="camera-feed">
+
+  <div class="telemetry-panel">
+    <div class="telemetry-title">Telemetry</div>
+    <div>Connection: <span id="connected">-</span></div>
+    <div>Network: <span id="network">-</span></div>
+    <div>Quality: <span id="quality">-</span></div>
+    <div>Jitter: <span id="jitter">-</span></div>
+    <div>Loss: <span id="loss">-</span></div>
+    <div>RTT: <span id="rtt">-</span></div>
+    <div>FPS: <span id="fps">-</span></div>
+    <div>Mode: <span id="mode">-</span></div>
+    <div>Battery: <span id="battery">-</span></div>
+    <div class="telemetry-title">IMU</div>
+    <div>Roll: <span id="roll">-</span></div>
+    <div>Pitch: <span id="pitch">-</span></div>
+    <div>Yaw: <span id="yaw">-</span></div>
+  </div>
+
+  <div class="control-pad">
+    <button class="control-btn forward" onclick="sendCmd('forward')">↑</button>
+    <button class="control-btn left" onclick="sendCmd('left')">←</button>
+    <button class="control-btn stop" onclick="sendCmd('stop')">■</button>
+    <button class="control-btn right" onclick="sendCmd('right')">→</button>
+    <button class="control-btn backward" onclick="sendCmd('backward')">↓</button>
+  </div>
+
+  <div class="function-buttons">
+    <button onclick="sendCmd('stand')">Stand</button>
+    <button onclick="sendCmd('sit')">Sit</button>
+    <button onclick="sendCmd('stop')">Stop</button>
+    <button onclick="sendCmd('capture')">Capture</button>
+    <button onclick="sendCmd('record')">Record</button>
+  </div>
+
+</main>
+
+<script>
+async function sendCmd(cmd) {
+  try {
+    const res = await fetch(`/cmd/${cmd}`, {
+      method: "POST"
+    });
+
+    const data = await res.json();
+    console.log(data);
+  } catch (e) {
+    console.error("request error", e);
+  }
+}
+
+async function updateStatus() {
+  try {
+    const res = await fetch("/status");
+    const data = await res.json();
+
+    document.getElementById("connected").textContent = data.connected ? "Connected" : "Disconnected";
+    document.getElementById("network").textContent = data.network;
+    document.getElementById("quality").textContent = data.quality;
+    document.getElementById("jitter").textContent = data.jitter;
+    document.getElementById("loss").textContent = data.loss;
+    document.getElementById("rtt").textContent = data.rtt;
+    document.getElementById("fps").textContent = data.fps;
+    document.getElementById("mode").textContent = data.mode;
+    document.getElementById("battery").textContent = data.battery;
+  } catch (e) {
+    console.error("status error", e);
+  }
+}
+
+setInterval(updateStatus, 1000);
+updateStatus();
+</script>
+
+</body>
+</html>

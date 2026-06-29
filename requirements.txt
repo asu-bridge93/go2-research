@@ -1,0 +1,8 @@
+cyclonedds==0.10.2
+fastapi==0.137.1
+numpy==2.4.6
+opencv_python==4.13.0.92
+opencv_python==4.12.0.88
+pygame==2.6.1
+setuptools==82.0.1
+setuptools==58.0.4

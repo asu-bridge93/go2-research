@@ -1,0 +1,160 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+.app-header {
+  width: 100vw;
+  height: 54px;
+  background: #000;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding-left: 24px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.main-view {
+  position: relative;
+  width: 100vw;
+  height: calc(100vh - 54px);
+  overflow: hidden;
+  background: #111;
+}
+
+.camera-feed {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 右上テレメトリ */
+.telemetry-panel {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 220px;
+  padding: 14px 16px;
+  background: rgba(0, 0, 0, 0.58);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.telemetry-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.25);
+  padding-bottom: 4px;
+}
+
+/* 左下の十字操作ボタン */
+.control-pad {
+  position: absolute;
+  left: 40px;
+  bottom: 120px;
+  width: 210px;
+  height: 210px;
+  z-index: 10;
+}
+
+.control-btn {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.35);
+  background: rgba(0,0,0,0.62);
+  color: #fff;
+  font-size: 26px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.control-btn {
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.control-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.control-btn:active {
+  background: rgba(0, 180, 255, 0.75);
+  transform: scale(0.92);
+  box-shadow: 0 0 18px rgba(0, 180, 255, 0.8);
+}
+
+.control-btn.stop:active {
+  background: rgba(255, 40, 40, 0.95);
+  box-shadow: 0 0 18px rgba(255, 40, 40, 0.8);
+}
+.control-btn.forward {
+  top: 0;
+  left: 73px;
+}
+
+.control-btn.left {
+  top: 73px;
+  left: 0;
+}
+
+.control-btn.stop {
+  top: 73px;
+  left: 73px;
+  background: rgba(200, 30, 30, 0.78);
+}
+
+.control-btn.right {
+  top: 73px;
+  left: 146px;
+}
+
+.control-btn.backward {
+  top: 146px;
+  left: 73px;
+}
+
+/* 下部の機能ボタン */
+.function-buttons {
+  position: absolute;
+  left: 300px;
+  bottom: 54px;
+  display: flex;
+  gap: 12px;
+}
+
+.function-buttons button {
+  height: 48px;
+  min-width: 96px;
+  padding: 0 18px;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(0,0,0,0.62);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.function-buttons button:hover {
+  background: rgba(255,255,255,0.18);
+}
+
+.function-buttons button:active {
+  transform: scale(0.96);
+}
